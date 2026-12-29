@@ -7,12 +7,17 @@ don't sync your notes back to the wiki.
 
 After [setup](../README.md#set-up-in-about-5-minutes), start in a private notes folder outside
 the CLI checkout. Use a configured Confluence account that can read the page.
-Replace `123456` with its page ID. Keep the same working directory throughout.
+The CLI looks for `local/agent.env` under the **current directory**, not the
+checkout. If you used that file during setup, replace `/path/to/local/agent.env`
+below with its absolute path. Leave the file in place, outside your notes.
+If you configured the shell environment instead, omit `--env-file` and its path.
+
+Replace `123456` with the page ID. Keep the same working directory throughout.
 
 ## 1. Export a snapshot
 
 ```sh
-conjira export-page-md --page-id 123456 --output-file wiki/123456.md
+conjira --env-file "/path/to/local/agent.env" export-page-md --page-id 123456 --output-file wiki/123456.md
 ```
 
 Check `output_file` and any conversion `warnings` in the result. Compare
@@ -38,7 +43,7 @@ folder as a vault and keep templates or automatic frontmatter edits out of
 To review open inline discussions, export a separate summary:
 
 ```sh
-conjira export-inline-comments-md --page-id 123456 --status open --output-file review/123456-open.md
+conjira --env-file "/path/to/local/agent.env" export-inline-comments-md --page-id 123456 --status open --output-file review/123456-open.md
 ```
 
 This command replaces the file at that path. Never point it at the page
@@ -48,7 +53,7 @@ refreshing the page doesn't refresh this summary.
 ## 3. Check and refresh
 
 ```sh
-conjira check-page-md-freshness --file wiki/123456.md
+conjira --env-file "/path/to/local/agent.env" check-page-md-freshness --file wiki/123456.md
 ```
 
 Compare `local_version` and `remote_version`. For example, 7 locally and
@@ -59,8 +64,8 @@ source before proceeding. This is a version check, not a local edit check.
 When the wiki is newer, refresh the snapshot and verify the revision:
 
 ```sh
-conjira refresh-page-md --file wiki/123456.md
-conjira check-page-md-freshness --file wiki/123456.md
+conjira --env-file "/path/to/local/agent.env" refresh-page-md --file wiki/123456.md
+conjira --env-file "/path/to/local/agent.env" check-page-md-freshness --file wiki/123456.md
 ```
 
 The refresh result includes `backup_file` for the previous snapshot.
