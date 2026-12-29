@@ -455,6 +455,8 @@ When the CLI hits a common API failure, it now returns a `guidance` field alongs
 
 ## Export strategy
 
+For an end-to-end example, see [Keep a Confluence page alongside your local notes](https://github.com/quanttraderkim/conjira-cli/blob/main/docs/MARKDOWN_NOTES.md). It covers inline comments, version checks, and refreshing a snapshot without losing handwritten notes.
+
 Use `local/` only for machine-local config, temporary files, and staging artifacts. Final Markdown exports should usually go into your real notes folder, docs workspace, or knowledge base, not into the CLI repository itself.
 
 The recommended pattern is to set `CONFLUENCE_EXPORT_DEFAULT_DIR` to an inbox or work folder, keep `CONFLUENCE_EXPORT_STAGING_DIR` pointed at `local/exports`, use `--output-dir` when the final destination is already known, and use `--staging-local` only when you want a short-lived preview.
